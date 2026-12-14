@@ -1,0 +1,9 @@
+# Each history/<slug>/index.html is listed automatically. Optional card details are keyed by the folder name.
+late-ming:
+  title: Late Ming China
+  subtitle: 晚明人物图谱
+  period: 1521–1584
+  description: Trace the changing ties between the Wanli Emperor, his tutor Zhang Juzheng, and their allies and rivals at court.
+  cover: preview.png
+  action: Explore map
+  language: Chinese

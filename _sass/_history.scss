@@ -1,0 +1,121 @@
+// History index
+.history-topics {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+a.history-topic {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  padding: 1.5rem;
+  color: var(--global-text-color);
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+    color: var(--global-text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 4px;
+  }
+
+  .history-art {
+    flex: 0 0 42%;
+    overflow: hidden;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--global-theme-color) 12%, transparent), transparent 86%),
+      var(--global-bg-color);
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  .history-copy {
+    padding: 0.25rem 0.5rem 0.25rem 0;
+  }
+
+  h2 {
+    font-size: clamp(1.55rem, 3.2vw, 2rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0.4rem 0 0.25rem;
+  }
+
+  .history-period {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .history-subtitle {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .history-summary {
+    margin: 0.85rem 0 0;
+    line-height: 1.6;
+  }
+
+  .history-open {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--global-theme-color);
+    font-weight: 600;
+    margin-top: 1.1rem;
+
+    small {
+      margin-left: 0.5rem;
+      font-weight: 400;
+      color: var(--global-text-color);
+      opacity: 0.7;
+    }
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.1rem;
+    padding: 1rem;
+
+    .history-art {
+      flex: auto;
+
+      img {
+        max-height: 10.5rem;
+        object-fit: contain;
+      }
+    }
+
+    .history-summary {
+      font-size: 0.94rem;
+      margin-top: 0.6rem;
+    }
+
+    .history-open {
+      margin-top: 0.75rem;
+    }
+
+    .history-copy {
+      padding: 0.25rem;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .post:has(.history-topics) .post-header {
+    padding: 0.85rem 0 1rem;
+    margin-bottom: 1.25rem;
+  }
+}
