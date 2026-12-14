@@ -27,8 +27,8 @@ a.history-topic {
     flex: 0 0 42%;
     overflow: hidden;
     border-radius: 16px;
-    background:
-      radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--global-theme-color) 12%, transparent), transparent 86%), var(--global-bg-color);
+    background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--global-theme-color) 12%, transparent), transparent 86%),
+      var(--global-bg-color);
 
     img {
       width: 100%;

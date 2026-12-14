@@ -51,8 +51,7 @@
         --任用: #087a6b;
         --政争: #c63c53;
         --其他: #58637a;
-        --sans:
-          Inter, "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+        --sans: Inter, "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
         font-family: var(--sans);
         font-size: 14px;
         line-height: 1.6;
@@ -3151,7 +3150,9 @@ SOFTWARE.
       const uid = () => Array.from(crypto.getRandomValues(new Uint32Array(3)), (x) => x.toString(36)).join("");
       const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
       const ic = (name, size) =>
-        `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${size ? ` style="width:${size}px;height:${size}px"` : ""}>${I[name] || I.Circle}</svg>`;
+        `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${size ? ` style="width:${size}px;height:${size}px"` : ""}>${
+          I[name] || I.Circle
+        }</svg>`;
       const act = (key, label, icon, cls = "", val = "", more = "") =>
         `<button type="button" data-act="${key}" class="${cls}" data-val="${esc(val)}" ${more}>${icon ? ic(icon) : ""}${esc(label)}</button>`;
       const ib = (key, label, icon, val = "", cls = "mini") => act(key, "", icon, cls, val, `title="${esc(label)}" aria-label="${esc(label)}"`);
@@ -3218,7 +3219,9 @@ SOFTWARE.
       function nodeHTML(p) {
         const { w, h, img } = box(p),
           title = esc([p.name, p.role, p.life].filter(Boolean).join(" · "));
-        return `<button class="node ${p.main ? "main" : ""}" data-node="${p.id}" aria-label="${esc(p.name)}" title="${title}" style="--w:${w}px;--h:${h}px;--pic:${img}px;left:${sx(p)}px;top:${sy(p)}px">
+        return `<button class="node ${p.main ? "main" : ""}" data-node="${p.id}" aria-label="${esc(
+          p.name
+        )}" title="${title}" style="--w:${w}px;--h:${h}px;--pic:${img}px;left:${sx(p)}px;top:${sy(p)}px">
  <span class="frame">${avatar(p, img)}</span>
  <span class="nodeText"><span class="nodeName">${esc(p.name)}</span>${p.role ? `<span class="nodeRole">${esc(p.role)}</span>` : ""}</span>
  ${read ? "" : `<span class="port" title="拖到另一个人物，或点击后选择对方">${ic("Plus")}</span>`}</button>`;
@@ -3522,7 +3525,9 @@ SOFTWARE.
         let child = "";
         if (p.pic && Object.hasOwn(portraits, p.pic)) {
           const a = portraits[p.pic];
-          child = `<img alt="" draggable="false" loading="eager" class="${["t", "s"].includes(p.pic) ? "negative" : ""}" src="${a.src}" style="width:${a.scale * 100}%;left:${50 - a.cx * a.scale}%;top:${50 - a.cy * a.scale}%">`;
+          child = `<img alt="" draggable="false" loading="eager" class="${["t", "s"].includes(p.pic) ? "negative" : ""}" src="${
+            a.src
+          }" style="width:${a.scale * 100}%;left:${50 - a.cx * a.scale}%;top:${50 - a.cy * a.scale}%">`;
         } else if (p.pic) child = `<img class="userpic" alt="" draggable="false" src="${p.pic}">`;
         else child = `<span class="monogram" style="font-size:${Math.round(sz * 0.5)}px">${esc(Array.from(p.name.trim())[0])}</span>`;
         return `<span class="avatar">${child}</span>`;
@@ -3654,18 +3659,25 @@ SOFTWARE.
           .filter(([k]) => doc.edges.some((e) => e.kind === k))
           .map(
             ([k, c]) =>
-              `<button data-act="kind" data-val="${k}" title="切换${k}关系" aria-pressed="true"><i class="stroke" style="--tone:var(--${k});${k === "政争" ? "border-top-style:dashed" : ""}"></i>${k}</button>`
+              `<button data-act="kind" data-val="${k}" title="切换${k}关系" aria-pressed="true"><i class="stroke" style="--tone:var(--${k});${
+                k === "政争" ? "border-top-style:dashed" : ""
+              }"></i>${k}</button>`
           )
           .join("");
         $("empty").hidden = !!(doc.people.length + doc.notes.length);
-        $("empty").innerHTML =
-          `<h2>${esc(doc.title)}</h2>${read ? "图谱暂无内容" : `从一个人开始，也可以双击空白处写便签。<br>${act("person", "添加第一位人物", "Plus", "btn primary")}`}`;
+        $("empty").innerHTML = `<h2>${esc(doc.title)}</h2>${
+          read ? "图谱暂无内容" : `从一个人开始，也可以双击空白处写便签。<br>${act("person", "添加第一位人物", "Plus", "btn primary")}`
+        }`;
         $("nodes").innerHTML =
           doc.people.map(nodeHTML).join("") +
           doc.notes
             .map(
               (n) =>
-                `<button class="note" data-tone="${n.tone}" data-node="${n.id}" style="left:${sx(n)}px;top:${sy(n)}px;--sheet:${tones[n.tone][1]}"><b>${ic(n.visible ? "StickyNote" : "LockKeyhole")}<span class="trim">${esc(n.title || "便签")}</span></b><small>${esc(n.body)}</small></button>`
+                `<button class="note" data-tone="${n.tone}" data-node="${n.id}" style="left:${sx(n)}px;top:${sy(n)}px;--sheet:${
+                  tones[n.tone][1]
+                }"><b>${ic(n.visible ? "StickyNote" : "LockKeyhole")}<span class="trim">${esc(n.title || "便签")}</span></b><small>${esc(
+                  n.body
+                )}</small></button>`
             )
             .join("");
         drawLines();
@@ -3758,7 +3770,13 @@ SOFTWARE.
               }
               boxes.push({ x, y, w, h });
               const title = esc(`${a.name} ${e.arrow ? "→" : "与"} ${b.name} · ${e.name} · ${years(e)}`);
-              return `<g class="conn" data-edge="${e.id}" style="--tone:var(--${e.kind})" role="button" tabindex="0" aria-label="${title}"><title>${title}</title><path class="hit" d="${d}"/><path class="wire" d="${d}" ${e.arrow ? `marker-end="url(#end${e.kind})"` : ""} ${e.kind === "政争" ? 'stroke-dasharray="6 5"' : ""}/><rect class="tag" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}"/><text class="reltext" x="${x}" y="${y}">${esc(name)}</text></g>`;
+              return `<g class="conn" data-edge="${e.id}" style="--tone:var(--${
+                e.kind
+              })" role="button" tabindex="0" aria-label="${title}"><title>${title}</title><path class="hit" d="${d}"/><path class="wire" d="${d}" ${
+                e.arrow ? `marker-end="url(#end${e.kind})"` : ""
+              } ${e.kind === "政争" ? 'stroke-dasharray="6 5"' : ""}/><rect class="tag" x="${x - w / 2}" y="${
+                y - h / 2
+              }" width="${w}" height="${h}" rx="${h / 2}"/><text class="reltext" x="${x}" y="${y}">${esc(name)}</text></g>`;
             })
             .join("");
       }
@@ -3868,7 +3886,9 @@ SOFTWARE.
         let html = "";
         for (let i = lo; i <= hi; i += Math.max(1, Math.ceil(D / 90))) html += `<i style="left:${(100 * (i - lo)) / D}%"></i>`;
         for (let i of major)
-          html += `<i class="major" style="left:${(100 * (i - lo)) / D}%"></i><button data-act="year" data-val="${i}" style="left:${(100 * (i - lo)) / D}%">${i}</button>`;
+          html += `<i class="major" style="left:${(100 * (i - lo)) / D}%"></i><button data-act="year" data-val="${i}" style="left:${
+            (100 * (i - lo)) / D
+          }%">${i}</button>`;
         $("ticks").innerHTML = html;
         timeLabel();
       }
@@ -3923,7 +3943,14 @@ SOFTWARE.
       function memoBlock(o) {
         return read
           ? ""
-          : `<section class="contentblock"><div class="label">${ic("NotebookPen")}<label for="memo">我的笔记</label><span class="spacer"></span><span class="sub">${ic("LockKeyhole")}不随只读版导出</span>${ib("expand", "展开笔记", "Expand", o.id)}</div><textarea id="memo" placeholder="写下摘录、想法或待考的问题…" rows="3">${esc(o.memo)}</textarea></section>`;
+          : `<section class="contentblock"><div class="label">${ic(
+              "NotebookPen"
+            )}<label for="memo">我的笔记</label><span class="spacer"></span><span class="sub">${ic("LockKeyhole")}不随只读版导出</span>${ib(
+              "expand",
+              "展开笔记",
+              "Expand",
+              o.id
+            )}</div><textarea id="memo" placeholder="写下摘录、想法或待考的问题…" rows="3">${esc(o.memo)}</textarea></section>`;
       }
       function relationsOnly() {
         const p = person(sel),
@@ -3932,12 +3959,18 @@ SOFTWARE.
         const all = doc.edges.filter((e) => connected(p.id, e)),
           links = all.filter(on);
         list.innerHTML =
-          `<div class="label">${ic("Network")}人物关系 <span class="sub">${links.length === all.length ? links.length : links.length + " / " + all.length}</span><span class="spacer"></span>${read ? "" : act("addRel", "添加关系", "Plus", "red", p.id)}</div>` +
+          `<div class="label">${ic("Network")}人物关系 <span class="sub">${
+            links.length === all.length ? links.length : links.length + " / " + all.length
+          }</span><span class="spacer"></span>${read ? "" : act("addRel", "添加关系", "Plus", "red", p.id)}</div>` +
           (links.length
             ? links
                 .map((e) => {
                   const other = person(e.from === p.id ? e.to : e.from);
-                  return `<button data-act="choose" data-val="${e.id}" class="row" title="${esc(person(e.from).name + " " + e.name + " " + person(e.to).name)}">${avatar(other)}<span class="who trim">${esc(other.name)}</span><span class="rel" style="--tone:var(--${e.kind})">${esc(e.name)}</span><span class="spacer"></span><span class="years">${years(e)}</span>${ic("ChevronRight")}</button>`;
+                  return `<button data-act="choose" data-val="${e.id}" class="row" title="${esc(
+                    person(e.from).name + " " + e.name + " " + person(e.to).name
+                  )}">${avatar(other)}<span class="who trim">${esc(other.name)}</span><span class="rel" style="--tone:var(--${e.kind})">${esc(
+                    e.name
+                  )}</span><span class="spacer"></span><span class="years">${years(e)}</span>${ic("ChevronRight")}</button>`;
                 })
                 .join("")
             : `<div class="sub">${all.length ? "当前筛选下没有关系。" : "暂未记录关系。"}</div>`);
@@ -3959,22 +3992,45 @@ SOFTWARE.
           function who(p) {
             return `<button data-act="choose" data-val="${p.id}" class="who">${avatar(p, 60)}${esc(p.name)}</button>`;
           }
-          inner = `<div class="linkhero">${who(person(o.from))}<div class="between" style="--tone:var(--${o.kind})"><span>${esc(o.name)}</span>${ic(o.arrow ? "ArrowRight" : "ArrowLeftRight", 21)}<i>${esc(o.kind)} · ${years(o)}</i></div>${who(person(o.to))}</div>
-  <section class="contentblock"><div class="label">${ic("BookOpenText")}关系说明</div><div class="prose">${esc(o.body || "暂无说明。")}</div>${sourceLink(o)}</section>${memoBlock(o)}`;
+          inner = `<div class="linkhero">${who(person(o.from))}<div class="between" style="--tone:var(--${o.kind})"><span>${esc(o.name)}</span>${ic(
+            o.arrow ? "ArrowRight" : "ArrowLeftRight",
+            21
+          )}<i>${esc(o.kind)} · ${years(o)}</i></div>${who(person(o.to))}</div>
+  <section class="contentblock"><div class="label">${ic("BookOpenText")}关系说明</div><div class="prose">${esc(
+    o.body || "暂无说明。"
+  )}</div>${sourceLink(o)}</section>${memoBlock(o)}`;
           foot = act("choose", "返回人物", "BookUser", "btn", o.from) + (read ? "" : act("edit", "编辑关系", "PencilLine", "btn tinted", o.id));
         } else if (sticky) {
-          inner = `<div class="notehero" data-tone="${o.tone}" style="--sheet:${tones[o.tone][1]}"><h1>${esc(o.title || "便签")}</h1><div class="prose">${esc(o.body)}</div></div>${!read ? `<div class="contentblock sub flex">${ic(o.visible ? "Globe" : "LockKeyhole")}${o.visible ? "此便签会显示在只读版中。" : "仅编辑版可见。"}</div>` : ""}`;
+          inner = `<div class="notehero" data-tone="${o.tone}" style="--sheet:${tones[o.tone][1]}"><h1>${esc(
+            o.title || "便签"
+          )}</h1><div class="prose">${esc(o.body)}</div></div>${
+            !read
+              ? `<div class="contentblock sub flex">${ic(o.visible ? "Globe" : "LockKeyhole")}${
+                  o.visible ? "此便签会显示在只读版中。" : "仅编辑版可见。"
+                }</div>`
+              : ""
+          }`;
           if (!read) foot = act("edit", "编辑便签", "PencilLine", "btn tinted", o.id);
         } else {
-          inner = `<div class="profile">${avatar(o, 80)}<div style="min-width:0;overflow-wrap:anywhere"><h1>${esc(o.name)}</h1>${o.life ? `<div class="life">${esc(o.life)}</div>` : ""}${o.role ? `<span class="role">${esc(o.role)}</span>` : ""}</div></div>
-  ${o.alias || o.body || o.url || o.source || !read ? `<section class="contentblock"><div class="label">${ic("BookOpenText")}人物小传</div><div class="prose">${esc([o.alias && o.alias.replace(/[。！？]$/, "") + "。", o.body].filter(Boolean).join("") || "点击编辑，补充人物生平。")}</div>${sourceLink(o)}</section>` : ""}
+          inner = `<div class="profile">${avatar(o, 80)}<div style="min-width:0;overflow-wrap:anywhere"><h1>${esc(o.name)}</h1>${
+            o.life ? `<div class="life">${esc(o.life)}</div>` : ""
+          }${o.role ? `<span class="role">${esc(o.role)}</span>` : ""}</div></div>
+  ${
+    o.alias || o.body || o.url || o.source || !read
+      ? `<section class="contentblock"><div class="label">${ic("BookOpenText")}人物小传</div><div class="prose">${esc(
+          [o.alias && o.alias.replace(/[。！？]$/, "") + "。", o.body].filter(Boolean).join("") || "点击编辑，补充人物生平。"
+        )}</div>${sourceLink(o)}</section>`
+      : ""
+  }
   ${memoBlock(o)}<section id="relations" class="contentblock"></section>`;
           foot =
             act("focus", focusId === sel ? "退出聚焦" : "聚焦此人", "Focus", "btn", sel) +
             (read ? act("query", "查两人关系", "Route", "btn", sel) : act("from", "发起连线", "GitFork", "btn tinted", sel));
         }
         panel.hidden = false;
-        panel.innerHTML = `<div class="panelhead">${ic(symbol)}<b>${label}</b><span class="spacer"></span>${read ? "" : ib("edit", "编辑" + label, "PencilLine", sel)}${ib("hide", "关闭侧栏", "X")}</div><div class="panecontent">${inner}</div>${foot ? `<div class="panelfoot">${foot}</div>` : ""}`;
+        panel.innerHTML = `<div class="panelhead">${ic(symbol)}<b>${label}</b><span class="spacer"></span>${
+          read ? "" : ib("edit", "编辑" + label, "PencilLine", sel)
+        }${ib("hide", "关闭侧栏", "X")}</div><div class="panecontent">${inner}</div>${foot ? `<div class="panelfoot">${foot}</div>` : ""}`;
         relationsOnly();
         if ($("memo")) {
           let first = true;
@@ -3995,7 +4051,20 @@ SOFTWARE.
         halt();
         if (dlg.open) dlg.close();
         dlg.style.width = `min(94%,${width}px)`;
-        dlg.innerHTML = `<div class="dlghead">${ic(symbol, 20)}<h2>${esc(title)}</h2><span class="spacer"></span>${ib("cancel", "关闭窗口", "X")}</div><form id="dialogForm"><div class="dlgbody">${content}<div class="alert" id="error" role="alert" hidden></div></div>${submit ? `<div class="dlgfoot">${extra}<span class="spacer"></span>${act("cancel", cancel, "", "quiet")}<button type="submit" class="btn primary">${esc(submit)}</button></div>` : ""}</form>`;
+        dlg.innerHTML = `<div class="dlghead">${ic(symbol, 20)}<h2>${esc(title)}</h2><span class="spacer"></span>${ib(
+          "cancel",
+          "关闭窗口",
+          "X"
+        )}</div><form id="dialogForm"><div class="dlgbody">${content}<div class="alert" id="error" role="alert" hidden></div></div>${
+          submit
+            ? `<div class="dlgfoot">${extra}<span class="spacer"></span>${act(
+                "cancel",
+                cancel,
+                "",
+                "quiet"
+              )}<button type="submit" class="btn primary">${esc(submit)}</button></div>`
+            : ""
+        }</form>`;
         $("dialogForm").onsubmit = async (ev) => {
           ev.preventDefault();
           const f = ev.currentTarget;
@@ -4023,19 +4092,32 @@ SOFTWARE.
         $("error").scrollIntoView({ block: "nearest" });
       }
       function field(label, key, value = "", placeholder = "", opts = "") {
-        return `<label class="field"><span>${label}</span><input name="${key}" value="${esc(value)}" placeholder="${esc(placeholder)}" autocomplete="off" ${opts}></label>`;
+        return `<label class="field"><span>${label}</span><input name="${key}" value="${esc(value)}" placeholder="${esc(
+          placeholder
+        )}" autocomplete="off" ${opts}></label>`;
       }
       function area(label, key, value = "", placeholder = "", rows = 3) {
-        return `<label class="field"><span>${label}</span><textarea name="${key}" rows="${rows}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></label>`;
+        return `<label class="field"><span>${label}</span><textarea name="${key}" rows="${rows}" placeholder="${esc(placeholder)}">${esc(
+          value
+        )}</textarea></label>`;
       }
       function dropdown(label, key, options, current) {
-        return `<label class="field"><span>${label}</span><select name="${key}">${options.map(([v, text]) => `<option value="${esc(v)}" ${v === current ? "selected" : ""}>${esc(text)}</option>`).join("")}</select></label>`;
+        return `<label class="field"><span>${label}</span><select name="${key}">${options
+          .map(([v, text]) => `<option value="${esc(v)}" ${v === current ? "selected" : ""}>${esc(text)}</option>`)
+          .join("")}</select></label>`;
       }
       function toggle(name, txt, checked, detail = "") {
-        return `<label class="switch"><input type="checkbox" name="${name}" ${checked ? "checked" : ""}>${txt}${detail ? `<small>${detail}</small>` : ""}</label>`;
+        return `<label class="switch"><input type="checkbox" name="${name}" ${checked ? "checked" : ""}>${txt}${
+          detail ? `<small>${detail}</small>` : ""
+        }</label>`;
       }
       function sourceFields(o) {
-        return `<details ${o.url || o.source ? "open" : ""}><summary>资料出处与链接</summary>${field("出处", "source", o.source, "书名、卷次或页码")}${field("链接", "url", o.url, "https://…", 'type="url"')}</details>`;
+        return `<details ${o.url || o.source ? "open" : ""}><summary>资料出处与链接</summary>${field(
+          "出处",
+          "source",
+          o.source,
+          "书名、卷次或页码"
+        )}${field("链接", "url", o.url, "https://…", 'type="url"')}</details>`;
       }
       function refCheck(v) {
         if (v.url && !allowedURL(v.url)) throw Error("链接应以 https:// 或 http:// 开头。");
@@ -4051,10 +4133,19 @@ SOFTWARE.
           id ? "编辑人物" : "添加人物",
           "UserRoundPlus",
           `
- <div class="fields">${field("姓名 *", "name", p.name, "如 海瑞", 'required maxlength="72"')}${field("身份或职务", "role", p.role, "如 右佥都御史")}</div>
+ <div class="fields">${field("姓名 *", "name", p.name, "如 海瑞", 'required maxlength="72"')}${field(
+   "身份或职务",
+   "role",
+   p.role,
+   "如 右佥都御史"
+ )}</div>
  <div class="fields">${field("生卒年", "life", p.life, "如 1514 — 1587")}${field("字号与别名", "alias", p.alias, "如 字汝贤，号刚峰")}</div>
  ${area("人物小传", "body", p.body, "可以写下任职经历、重要事件或一段评价。", 4)}
- <div class="flex"><div id="prev" class="flex"></div><button class="btn" type="button" id="pickpic">${ic("ImagePlus")}选择画像</button><input type="file" id="picfile" accept="image/jpeg,image/png,image/webp" hidden><span class="sub" id="picStatus">没有画像时显示姓氏</span><button class="mini" type="button" title="移除画像" id="delpic">${ic("X")}</button></div>
+ <div class="flex"><div id="prev" class="flex"></div><button class="btn" type="button" id="pickpic">${ic(
+   "ImagePlus"
+ )}选择画像</button><input type="file" id="picfile" accept="image/jpeg,image/png,image/webp" hidden><span class="sub" id="picStatus">没有画像时显示姓氏</span><button class="mini" type="button" title="移除画像" id="delpic">${ic(
+   "X"
+ )}</button></div>
  ${toggle("main", "突出显示此人", p.main, "在画布上使用较大头像")}
  ${sourceFields(p)}
  <p>小传、画像和出处会出现在只读版中。私人文字请写在「我的笔记」里。</p>`,
@@ -4150,13 +4241,25 @@ SOFTWARE.
    Object.keys(kinds).map((k) => [k, k]),
    e.kind || "共事"
  )}</div>
- <div class="fields">${field("起始年份", "start", e.start, "不限", 'type="number" step="1" min="-9999" max="9999"')}${field("结束年份", "end", e.end, "不限", 'type="number" step="1" min="-9999" max="9999"')}</div>
+ <div class="fields">${field("起始年份", "start", e.start, "不限", 'type="number" step="1" min="-9999" max="9999"')}${field(
+   "结束年份",
+   "end",
+   e.end,
+   "不限",
+   'type="number" step="1" min="-9999" max="9999"'
+ )}</div>
  <div class="sub">只发生在某一年时，两栏填同一年。两栏留空则始终显示。</div>
  ${toggle("arrow", "显示从起点到终点的箭头", e.arrow ?? true)}
  ${area("关系说明", "body", e.body, "记录这段关系的来龙去脉。")}
  ${sourceFields(e)}
  <details><summary>调整线条弧度与文字位置</summary>
- <div class="fields">${field("弧度（−400 到 400）", "bend", e.bend || 0, "", 'type="number" min="-400" max="400" step="any"')}${field("文字位置（15% 到 85%）", "at", Math.round((e.at || 0.5) * 100), "", 'type="number" min="15" max="85"')}</div></details>`,
+ <div class="fields">${field("弧度（−400 到 400）", "bend", e.bend || 0, "", 'type="number" min="-400" max="400" step="any"')}${field(
+   "文字位置（15% 到 85%）",
+   "at",
+   Math.round((e.at || 0.5) * 100),
+   "",
+   'type="number" min="15" max="85"'
+ )}</div></details>`,
           {
             submit: id ? "保存修改" : "添加关系",
             initial: "name",
@@ -4254,7 +4357,9 @@ SOFTWARE.
         openBox(
           "删除确认",
           "Trash2",
-          `<p>确定删除「${esc(o.name || o.title || "便签")}」${deps ? "以及与此人相连的 " + deps + " 条关系" : ""}吗？相关笔记也会删除。本次操作可撤销。</p>`,
+          `<p>确定删除「${esc(o.name || o.title || "便签")}」${
+            deps ? "以及与此人相连的 " + deps + " 条关系" : ""
+          }吗？相关笔记也会删除。本次操作可撤销。</p>`,
           {
             submit: "确认删除",
             save: () => {
@@ -4271,7 +4376,9 @@ SOFTWARE.
         openBox(
           directory ? "人物名录" : "搜索图谱",
           directory ? "BookUser" : "Search",
-          `<input type="search" autocomplete="off" aria-label="输入关键词" name="find" placeholder="${directory ? "搜索姓名、别名、身份…" : "搜索人物、关系、便签或笔记…"}"><div id="results"></div>`,
+          `<input type="search" autocomplete="off" aria-label="输入关键词" name="find" placeholder="${
+            directory ? "搜索姓名、别名、身份…" : "搜索人物、关系、便签或笔记…"
+          }"><div id="results"></div>`,
           { initial: "find", width: 535 }
         );
         function fill() {
@@ -4280,7 +4387,9 @@ SOFTWARE.
           function row(id, pic, name, sub, words) {
             if (!q || [name, sub, ...words].join(" ").toLowerCase().includes(q))
               result.push(
-                `<button class="row" data-act="find" data-val="${id}" type="button">${pic}<span class="trim">${esc(name)}</span><span class="spacer"></span><span class="sub trim">${esc(sub)}</span>${ic("ChevronRight")}</button>`
+                `<button class="row" data-act="find" data-val="${id}" type="button">${pic}<span class="trim">${esc(
+                  name
+                )}</span><span class="spacer"></span><span class="sub trim">${esc(sub)}</span>${ic("ChevronRight")}</button>`
               );
           }
           for (const p of doc.people) row(p.id, avatar(p), p.name, [p.role, p.life].filter(Boolean).join(" · "), [p.alias, p.body, p.memo, p.source]);
@@ -4326,7 +4435,9 @@ SOFTWARE.
             library
               .map(
                 (x) =>
-                  `<button data-act="load" data-val="${x.id}" title="${esc(x.title)}">${ic(x.id === pageId ? "Check" : "BookOpen")}<span class="trim">${esc(x.title)}</span></button>`
+                  `<button data-act="load" data-val="${x.id}" title="${esc(x.title)}">${ic(
+                    x.id === pageId ? "Check" : "BookOpen"
+                  )}<span class="trim">${esc(x.title)}</span></button>`
               )
               .join("") +
             "<hr>" +
@@ -4484,8 +4595,16 @@ SOFTWARE.
           "Globe",
           `<section><h3>${esc(doc.title)}</h3><p>${d.people.length} 个人物 · ${d.edges.length} 条关系 · ${d.notes.length} 张可见便签</p></section>
  <p>网页将包含完整图谱中的人物、画像、小传、关系说明和出处。年份与类别筛选不影响导出。</p>
- ${d.notes.length ? "<section><h3>将展示的便签</h3>" + d.notes.map((n) => `<p>· ${esc(shorten([n.title, n.body].filter(Boolean).join("　"), 68))}</p>`).join("") + "</section>" : ""}
- <p class="warn">不会包含「我的笔记」${privateNotes ? "和 " + privateNotes + " 张私人便签" : ""}。${pics ? "包含 " + pics + " 个自选画像原文件，请确认适合公开。" : ""}导出只会下载文件，不会发布到网络。</p>
+ ${
+   d.notes.length
+     ? "<section><h3>将展示的便签</h3>" +
+       d.notes.map((n) => `<p>· ${esc(shorten([n.title, n.body].filter(Boolean).join("　"), 68))}</p>`).join("") +
+       "</section>"
+     : ""
+ }
+ <p class="warn">不会包含「我的笔记」${privateNotes ? "和 " + privateNotes + " 张私人便签" : ""}。${
+   pics ? "包含 " + pics + " 个自选画像原文件，请确认适合公开。" : ""
+ }导出只会下载文件，不会发布到网络。</p>
  <p>保存为 index.html，双击即可预览。每个专题使用独立目录。更新晚明图谱时，替换 history/late-ming/index.html。新专题放在 history/新专题名/index.html，History 会自动收录。</p>`,
           { submit: "下载 index.html", save: () => standalone(true) }
         );
@@ -4506,8 +4625,17 @@ SOFTWARE.
  <section><h3>本机保存与换设备</h3><p>编辑内容自动写入当前浏览器。移动文件、换浏览器或清理缓存后可能无法找回。请在「导出」中保存 JSON 备份或完整编辑版。导入会创建一个新副本。Obsidian 导出只转换为文字卡片、连线和关系说明，不能直接导回。</p></section>
  <section><h3>私人与公开</h3><p>只读网页会包含所有人物、关系、出处和勾选展示的便签。人物和关系里的「我的笔记」会被剔除。编辑版、JSON 及 .canvas 文件含私人笔记，请勿上传至公开仓库。</p></section>`
  }
- <section><h3>材料与图像</h3><p>示例是读史摘记。年份按所述事件或任职交集选取，未必覆盖全部交往。点击档案中的出处可阅读原文。画像供辨识，未按所选年份还原年龄。</p><p>${used.length ? "下列藏图来自 Wikimedia Commons，张居正图为 CC0，其余为公有领域。申时行、谭纶拓片以反色显示。" : ""}</p>
- <p>${used.map(([k, p]) => `<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}">${esc(p.file.split(".")[0])}</a>`).join(" · ")}</p></section>`,
+ <section><h3>材料与图像</h3><p>示例是读史摘记。年份按所述事件或任职交集选取，未必覆盖全部交往。点击档案中的出处可阅读原文。画像供辨识，未按所选年份还原年龄。</p><p>${
+   used.length ? "下列藏图来自 Wikimedia Commons，张居正图为 CC0，其余为公有领域。申时行、谭纶拓片以反色显示。" : ""
+ }</p>
+ <p>${used
+   .map(
+     ([k, p]) =>
+       `<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.file)}">${esc(
+         p.file.split(".")[0]
+       )}</a>`
+   )
+   .join(" · ")}</p></section>`,
           { width: 600 }
         );
       }
@@ -5062,7 +5190,12 @@ SOFTWARE.
         openBox(
           "查两人关系",
           "Route",
-          `<div class="fields">${dropdown("从", "from", opts, a.id)}${ib("swap", "调换人物", "ArrowLeftRight")}${dropdown("到", "to", opts, b.id)}</div>
+          `<div class="fields">${dropdown("从", "from", opts, a.id)}${ib("swap", "调换人物", "ArrowLeftRight")}${dropdown(
+            "到",
+            "to",
+            opts,
+            b.id
+          )}</div>
  <div class="sub">${period} · ${hidden.size ? "按当前类别筛选" : "全部关系类别"} · 沿连线查找，不分箭头方向</div><div id="chainResult"></div>
  <p>显示一条最短路径。间接相连只表示两人有共同联系，不代表他们见过面。点击任一关系可查出处。</p>`,
           {
@@ -5090,11 +5223,24 @@ SOFTWARE.
             p = findChain(from, to);
           dlg.querySelector("button[type=submit]").disabled = !p;
           if (!p) {
-            result.innerHTML = `<p class="warn">${from === to ? "请选择两个不同的人物。" : year !== null || hidden.size ? "按当前筛选找不到路径，可以先显示全部年份和类别。" : "图中还没有连接这两人的路径。"}</p>`;
+            result.innerHTML = `<p class="warn">${
+              from === to
+                ? "请选择两个不同的人物。"
+                : year !== null || hidden.size
+                  ? "按当前筛选找不到路径，可以先显示全部年份和类别。"
+                  : "图中还没有连接这两人的路径。"
+            }</p>`;
             return;
           }
           const hop = (edges) =>
-            `<div class="hop">${edges.map((e) => `<button type="button" data-act="hop" data-val="${e.id}" style="--tone:var(--${e.kind})">${ic(e.arrow ? "ArrowRight" : "ArrowLeftRight")}<span>${esc(e.name)}</span><small>${years(e)}</small>${ic("ChevronRight")}</button>`).join("")}</div>`;
+            `<div class="hop">${edges
+              .map(
+                (e) =>
+                  `<button type="button" data-act="hop" data-val="${e.id}" style="--tone:var(--${e.kind})">${ic(
+                    e.arrow ? "ArrowRight" : "ArrowLeftRight"
+                  )}<span>${esc(e.name)}</span><small>${years(e)}</small>${ic("ChevronRight")}</button>`
+              )
+              .join("")}</div>`;
           result.innerHTML =
             `<div class="sub">${p.ids.length === 2 ? "直接相连" : `经 ${p.ids.length - 2} 人间接相连`}</div>` +
             p.ids
