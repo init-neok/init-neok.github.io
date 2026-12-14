@@ -9,8 +9,6 @@ profile:
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
-    <p> </p>
-    <p></p>
     <p>Chicago, IL</p>
 
 experience: true # includes the experience section from _data/experience.yml
