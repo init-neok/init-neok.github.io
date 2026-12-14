@@ -6,7 +6,9 @@ layout: default
     <div class="about-hero-text">
       <h1 class="about-hero-name">
         {% if site.title == 'blank' %}
-          {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+          {{ site.first_name }}
+          {{ site.middle_name }}
+          {{ site.last_name }}
         {% else %}
           {{ site.title }}
         {% endif %}
@@ -70,7 +72,8 @@ layout: default
             <div class="experience-body">
               <h3 class="experience-role">{{ job.role }}</h3>
               <p class="experience-company">
-                {{ job.company }}{% if job.team %} · {{ job.team }}{% endif %}
+                {{ job.company -}}
+                {%- if job.team %} · {{ job.team }}{% endif %}
               </p>
               <p class="experience-meta">
                 <span><i class="fa-solid fa-location-dot"></i> {{ job.location }}</span>

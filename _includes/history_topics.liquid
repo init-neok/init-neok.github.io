@@ -1,0 +1,39 @@
+{% assign entries = site.static_files | where: 'name', 'index.html' | sort: 'path' %}
+<div class="history-topics">
+  {% for entry in entries %}
+    {% assign path = entry.path | prepend: '/' | replace: '//', '/' %}
+    {% assign parts = path | split: '/' %}
+    {% if parts.size == 4 and parts[1] == 'history' %}
+      {% assign slug = parts[2] %}
+      {% assign topic = site.data.history[slug] %}
+      {% assign url = path | remove: 'index.html' %}
+      {% assign fallback_title = slug | replace: '-', ' ' | capitalize %}
+      <a class="history-topic glass-card" href="{{ url | relative_url }}">
+        {% if topic.cover %}
+          <span class="history-art">
+            <img src="{{ url | append: topic.cover | relative_url | escape }}" alt="" width="720" height="480">
+          </span>
+        {% endif %}
+        <div class="history-copy">
+          {% if topic.period -%}
+            <span class="history-period">{{ topic.period | escape }}</span>
+          {%- endif %}
+          <h2>{{ topic.title | default: fallback_title | escape }}</h2>
+          {% if topic.subtitle %}
+            <p class="history-subtitle" lang="zh-CN">{{ topic.subtitle | escape }}</p>
+          {% endif %}
+          {% if topic.description %}
+            <p class="history-summary">{{ topic.description | escape }}</p>
+          {% endif %}
+          <span class="history-open">
+            {{ topic.action | default: 'Open topic' | escape }}
+            <span aria-hidden="true">→</span>
+            {% if topic.language -%}
+              <small>In {{ topic.language | escape }}</small>
+            {%- endif %}
+          </span>
+        </div>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
