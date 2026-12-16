@@ -1,4 +1,17 @@
 # Each history/<slug>/index.html is listed automatically. Optional card details are keyed by the folder name.
+# Cards appear in the order written here: by historical period, earliest first.
+# published and updated are dates (set updated on every publish); assisted is a credit line, added only on request.
+ming-emperors:
+  title: The Ming Emperors
+  subtitle: 明朝皇帝继位图谱
+  period: 1368–1644
+  description: "The sixteen Ming emperors from 1368 to 1644: when each reigned, how the throne passed, and the defining events of every reign."
+  cover: preview.png
+  action: Explore map
+  language: Chinese
+  published: 2026-12-15
+  updated: 2026-12-15
+
 late-ming:
   title: Late Ming China
   subtitle: 晚明人物图谱
@@ -7,24 +20,9 @@ late-ming:
   cover: preview.png
   action: Explore map
   language: Chinese
-
-liaodong-map:
-  title: Liaodong War Map
-  subtitle: 明末辽东战事地图
-  period: 1583–1644
-  description: "Follow the Ming–Qing wars step by step on a terrain map: where Sarhu was, how the Ming columns were beaten one by one, and how Hong Taiji got around the Ningyuan–Jinzhou line to Beijing."
-  cover: preview.jpg
-  action: Start the tour
-  language: Chinese
-
-liaodong:
-  title: The Liaodong Frontier
-  subtitle: 明末辽东抗清人物图谱
-  period: 1583–1644
-  description: Ming commanders, governors and court politics on the Liaodong frontier against the Later Jin and Qing, from Sarhu to Shanhai Pass.
-  cover: preview.png
-  action: Explore map
-  language: Chinese
+  published: 2026-12-14
+  updated: 2026-12-14
+  assisted: GPT6 Astra
 
 rise-of-qing:
   title: The Rise of the Qing
@@ -34,12 +32,29 @@ rise-of-qing:
   cover: preview.png
   action: Explore map
   language: Chinese
+  published: 2026-12-15
+  updated: 2026-12-15
 
-ming-emperors:
-  title: The Ming Emperors
-  subtitle: 明朝皇帝继位图谱
-  period: 1368–1644
-  description: "The sixteen Ming emperors from 1368 to 1644: when each reigned, how the throne passed, and the defining events of every reign."
+liaodong:
+  title: The Liaodong Frontier
+  subtitle: 明末辽东抗清人物图谱
+  period: 1583–1644
+  description: Ming commanders, governors and court politics on the Liaodong frontier against the Later Jin and Qing, from Sarhu to Shanhai Pass.
   cover: preview.png
   action: Explore map
   language: Chinese
+  published: 2026-12-15
+  updated: 2026-12-15
+
+liaodong-map:
+  title: Liaodong War Map
+  subtitle: 明末辽东战事地图
+  period: 1583–1644
+  description: "Follow the Ming–Qing wars step by step on a terrain map: where Sarhu was, how the Ming columns were beaten one by one, and how Hong Taiji got around the Ningyuan–Jinzhou line to Beijing."
+  cover: preview.jpg
+  action: Start the tour
+  language: Chinese
+  published: 2026-12-15
+  updated: 2026-12-15
+  assisted: Fable 5.2
+  assisted_note: about three weeks of usage

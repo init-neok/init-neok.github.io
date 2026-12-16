@@ -1,12 +1,30 @@
+{% comment %}
+  Cards follow the order of _data/history.yml (kept by historical period, earliest first). A topic folder that has no
+  entry there is still listed, after the others.
+{% endcomment %}
 {% assign entries = site.static_files | where: 'name', 'index.html' | sort: 'path' %}
+{% assign slugs = ',' %}
+{% for item in site.data.history %}
+  {% assign slugs = slugs | append: item[0] | append: ',' %}
+{% endfor %}
+{% for entry in entries %}
+  {% assign path = entry.path | prepend: '/' | replace: '//', '/' %}
+  {% assign parts = path | split: '/' %}
+  {% if parts.size == 4 and parts[1] == 'history' %}
+    {% assign key = ',' | append: parts[2] | append: ',' %}
+    {% unless slugs contains key %}
+      {% assign slugs = slugs | append: parts[2] | append: ',' %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% assign slugs = slugs | split: ',' | where_exp: 'slug', "slug != ''" %}
 <div class="history-topics">
-  {% for entry in entries %}
-    {% assign path = entry.path | prepend: '/' | replace: '//', '/' %}
-    {% assign parts = path | split: '/' %}
-    {% if parts.size == 4 and parts[1] == 'history' %}
-      {% assign slug = parts[2] %}
+  {% for slug in slugs %}
+    {% assign file = '/history/' | append: slug | append: '/index.html' %}
+    {% assign found = entries | where: 'path', file | first %}
+    {% if found %}
       {% assign topic = site.data.history[slug] %}
-      {% assign url = path | remove: 'index.html' %}
+      {% assign url = '/history/' | append: slug | append: '/' %}
       {% assign fallback_title = slug | replace: '-', ' ' | capitalize %}
       <a class="history-topic glass-card" href="{{ url | relative_url }}">
         {% if topic.cover %}
@@ -32,6 +50,37 @@
               <small>In {{ topic.language | escape }}</small>
             {%- endif %}
           </span>
+          {% if topic.published or topic.updated or topic.assisted %}
+            <dl class="history-meta">
+              {% if topic.published %}
+                <div>
+                  <dt>Published</dt>
+                  <dd>
+                    <time datetime="{{ topic.published | date: '%Y-%m-%d' }}">{{ topic.published | date: '%-d %b %Y' }}</time>
+                  </dd>
+                </div>
+              {% endif %}
+              {% if topic.updated %}
+                <div>
+                  <dt>Last update</dt>
+                  <dd>
+                    <time datetime="{{ topic.updated | date: '%Y-%m-%d' }}">{{ topic.updated | date: '%-d %b %Y' }}</time>
+                  </dd>
+                </div>
+              {% endif %}
+              {% if topic.assisted %}
+                <div class="history-assist">
+                  <dt>Assisted by</dt>
+                  <dd>
+                    <b>{{ topic.assisted | escape }}</b>
+                    {% if topic.assisted_note -%}
+                      <span>{{ topic.assisted_note | escape }}</span>
+                    {%- endif %}
+                  </dd>
+                </div>
+              {% endif %}
+            </dl>
+          {% endif %}
         </div>
       </a>
     {% endif %}
