@@ -205,6 +205,7 @@ a.history-topic {
     line-height: 1.55;
     letter-spacing: 0.1em;
     color: var(--global-theme-color);
+    -webkit-text-stroke: 0.6px currentColor;
     margin-bottom: 1.55rem;
   }
 
@@ -225,5 +226,6 @@ a.history-topic {
 
   .epigraph-source {
     display: block;
+    color: var(--global-text-color-light) !important;
   }
 }
