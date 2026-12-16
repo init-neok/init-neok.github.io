@@ -1480,7 +1480,7 @@ stage.addEventListener('pointerdown',ev=>{
   return
  }
  let type='pan'
- if(ev.button!==1&&id&&!read&&mode!=='link')type=ev.target.closest('.port')?'connect':'move'
+ if(ev.button!==1&&id&&mode!=='link')type=!read&&ev.target.closest('.port')?'connect':'move'
  const obj=item(id)
  gesture={type,v,id,edgeId,moved:false,origin:{...view},orig:obj?{x:obj.x,y:obj.y}:null}
  if(type==='connect'){

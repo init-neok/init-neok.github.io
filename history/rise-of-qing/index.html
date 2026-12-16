@@ -83,6 +83,11 @@ main{display:flex;flex:1;min-height:0;position:relative;background:radial-gradie
 .node{position:absolute;display:flex;align-items:center;justify-content:flex-start;transform:translate(-50%,-50%);width:var(--w);height:var(--h);overflow:visible;padding:0 12px;gap:11px;border-radius:18px;cursor:grab;user-select:none;transition:opacity .2s,box-shadow .22s,border-color .2s;background:var(--card);border:1px solid var(--rim);box-shadow:var(--shadow);text-align:left}
 .node.main{padding:0 16px;gap:13px;border-radius:21px}
 .node:hover,.node.over{background:var(--card);box-shadow:var(--hoverShadow);border-color:color-mix(in srgb,var(--accent) 55%,transparent);z-index:4}
+/* A graph about top graduates (状元 in the office line): their cards get a frame in the ink colour, black on light and
+   near-white on dark, and everyone else in that graph a warm one, so the two groups read apart at a glance. */
+.node.laureate:not(.selected){border:2px solid var(--text)}
+#stage:has(.node.laureate) .node:not(.laureate):not(.selected){border-color:color-mix(in srgb,var(--warm) 70%,var(--rim));background:color-mix(in srgb,var(--warm) 7%,var(--card))}
+:root{--warm:#b7791f}:root[data-theme="dark"]{--warm:#e0a85a}
 .node.selected{z-index:3;border-color:var(--accent);box-shadow:0 0 0 1.2px var(--accent),0 0 0 5.5px var(--highlight),0 5px 15px #14599410}
 .read .node,.read .note{cursor:pointer}.node:active{cursor:grabbing}
 .avatar{display:inline-block;overflow:hidden;background:var(--muted);position:relative;border-radius:50%;flex:none;isolation:isolate;vertical-align:middle;text-align:center}
@@ -576,7 +581,7 @@ const EVENT_ROW=24
 const eventsHeight=p=>(p.events?.length||0)*EVENT_ROW
 function nodeHTML(p){
  const {w,h,img}=box(p),title=esc([p.name,p.role,p.life].filter(Boolean).join(' · '))
- return `<button class="node ${p.main?'main':''}" data-node="${p.id}" aria-label="${esc(p.name)}" title="${title}" style="--w:${w}px;--h:${h}px;--pic:${img}px;left:${sx(p)}px;top:${sy(p)}px">
+ return `<button class="node ${p.main?'main':''}${/状元/.test(p.role)?' laureate':''}" data-node="${p.id}" aria-label="${esc(p.name)}" title="${title}" style="--w:${w}px;--h:${h}px;--pic:${img}px;left:${sx(p)}px;top:${sy(p)}px">
  <span class="frame">${avatar(p,img)}</span>
  <span class="nodeText"><span class="nodeName">${esc(p.name)}</span>${p.role?`<span class="nodeRole">${esc(p.role)}</span>`:''}${stageText(p)?`<span class="nodeSpan">${esc(stageText(p))}</span>`:''}</span>
  ${p.events?.length?`<span class="nodeEvents">${p.events.map(ev=>`<span class="ev" data-year="${ev.year??''}">${ev.year!==null?`<b>${ev.year}</b>`:''}<span class="trim">${esc(ev.name)}</span></span>`).join('')}</span>`:''}
@@ -1475,7 +1480,7 @@ stage.addEventListener('pointerdown',ev=>{
   return
  }
  let type='pan'
- if(ev.button!==1&&id&&!read&&mode!=='link')type=ev.target.closest('.port')?'connect':'move'
+ if(ev.button!==1&&id&&mode!=='link')type=!read&&ev.target.closest('.port')?'connect':'move'
  const obj=item(id)
  gesture={type,v,id,edgeId,moved:false,origin:{...view},orig:obj?{x:obj.x,y:obj.y}:null}
  if(type==='connect'){
