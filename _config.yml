@@ -438,7 +438,7 @@ third_party_libraries:
   google_fonts:
     url:
       fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+SC:wght@400;700&family=Material+Icons&display=swap"
-      cn_name_font: "https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap&text=%E9%83%91%E6%9F%AF%E6%B3%9E"
+      cn_name_font: "https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap&text=%E9%83%91%E6%9F%AF%E6%B3%9E%E8%AF%BB%E5%8F%B2%E4%BD%BF%E4%BA%BA%E6%98%8E%E6%99%BA"
   highlightjs:
     integrity:
       css:

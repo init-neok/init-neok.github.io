@@ -84,13 +84,20 @@ a.history-topic {
   }
 
   .history-meta {
-    display: grid;
-    gap: 0.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0;
     margin: 1.1rem 0 0;
     padding-top: 0.8rem;
     border-top: 1px solid color-mix(in srgb, var(--global-text-color) 12%, transparent);
     font-size: 0.8rem;
     line-height: 1.5;
+    --history-warm: #a2470f;
+
+    html[data-theme="dark"] & {
+      --history-warm: #f0b27a;
+    }
 
     div {
       display: flex;
@@ -98,23 +105,33 @@ a.history-topic {
       gap: 0.4rem;
     }
 
+    // a dot between the two dates
+    div + div:not(.history-assist)::before {
+      content: "·";
+      margin: 0 0.55rem 0 0.6rem;
+      opacity: 0.45;
+    }
+
     dt {
-      font-weight: 500;
-      opacity: 0.6;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.55;
     }
 
     dd {
       margin: 0;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-    }
-
-    dt {
-      min-width: 5.2rem;
+      color: var(--history-warm);
     }
 
     .history-assist {
+      flex-basis: 100%;
+
       b {
-        font-weight: 650;
+        font-weight: 700;
         background: linear-gradient(90deg, #c2410c, #b4267a 55%, #5b3fd6);
         -webkit-background-clip: text;
         background-clip: text;
@@ -126,8 +143,11 @@ a.history-topic {
       }
 
       span {
-        margin-left: 0.35rem;
-        opacity: 0.7;
+        margin-left: 0.4rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--global-text-color);
+        opacity: 0.65;
       }
     }
   }
@@ -166,5 +186,46 @@ a.history-topic {
   .post:has(.history-topics) .post-header {
     padding: 0.85rem 0 1rem;
     margin-bottom: 1.25rem;
+  }
+}
+
+// Three lines under the History title: a Chinese line in the brush face of the name on the front page, then the
+// English saying and the German sentence it comes from.
+.post-epigraph {
+  margin-top: 0.9rem;
+  max-width: 46rem;
+
+  p {
+    margin: 0;
+  }
+
+  .epigraph-cn {
+    font-family: "Ma Shan Zheng", "STXingkai", "KaiTi", "Kaiti SC", "STKaiti", serif;
+    font-size: clamp(1.9rem, 4.6vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: 0.12em;
+    color: var(--global-theme-color);
+    margin-bottom: 1.35rem;
+  }
+
+  .epigraph-en {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--global-text-color);
+  }
+
+  .epigraph-de {
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--global-text-color-light);
+  }
+
+  .epigraph-source {
+    font-style: normal;
+    white-space: nowrap;
+    margin-left: 0.35rem;
   }
 }
