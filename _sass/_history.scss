@@ -201,11 +201,11 @@ a.history-topic {
 
   .epigraph-cn {
     font-family: "Ma Shan Zheng", "STXingkai", "KaiTi", "Kaiti SC", "STKaiti", serif;
-    font-size: clamp(1.9rem, 4.6vw, 2.6rem);
-    line-height: 1.15;
-    letter-spacing: 0.12em;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    letter-spacing: 0.1em;
     color: var(--global-theme-color);
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.55rem;
   }
 
   .epigraph-en {
@@ -224,8 +224,6 @@ a.history-topic {
   }
 
   .epigraph-source {
-    font-style: normal;
-    white-space: nowrap;
-    margin-left: 0.35rem;
+    display: block;
   }
 }
