@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | escape }}</title>
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta name="description" content="{{ page.description | escape }}">
+    <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
+    <script>
+      initTheme();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fff;
+        --ink: #242830;
+        --heading: #16191f;
+        --muted: #646c79;
+        --rule: #e2e6ec;
+        --tint: #f5f7fa;
+        --accent: #065fb9;
+        --subtle: #f1f7fe;
+        --switch: #eef1f5;
+        --active: #fff;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+        --serif: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+        --gutter: clamp(1.2rem, 4vw, 3rem);
+        --bar: 3.8rem;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --paper: #1d1d1f;
+        --ink: #dedfe3;
+        --heading: #f6f7fa;
+        --muted: #a7afbc;
+        --rule: #3a3e46;
+        --tint: #292c32;
+        --accent: #88c4ff;
+        --subtle: #232e3a;
+        --switch: #2c2f35;
+        --active: #454a53;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 5.25rem;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-break: strict;
+        overflow-wrap: break-word;
+      }
+      .frame {
+        width: min(64rem, 100% - 2 * var(--gutter));
+        margin-inline: auto;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--paper);
+        border-bottom: 1px solid var(--rule);
+      }
+      .controls,
+      .back,
+      #contents-button,
+      .meta,
+      #theme-picker {
+        display: flex;
+        align-items: center;
+      }
+      .controls {
+        height: var(--bar);
+        gap: 1.5rem;
+        font-size: 0.94rem;
+        font-weight: 500;
+      }
+      .back {
+        gap: 0.42rem;
+        color: var(--ink);
+        min-height: 2.75rem;
+      }
+      svg {
+        width: 1.15rem;
+        height: 1.15rem;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #theme-picker {
+        display: none;
+        margin-inline-start: auto;
+        border-radius: 0.75rem;
+        padding: 3px;
+        background: var(--switch);
+      }
+      :root[data-theme] #theme-picker {
+        display: flex;
+      }
+      #theme-picker label {
+        position: relative;
+        cursor: pointer;
+      }
+      #theme-picker input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      #theme-picker span {
+        display: grid;
+        place-items: center;
+        width: 2.45rem;
+        height: 1.95rem;
+        border-radius: 0.58rem;
+        color: var(--muted);
+      }
+      #theme-picker label:hover span {
+        color: var(--ink);
+      }
+      #theme-picker input:checked + span {
+        color: var(--accent);
+        background: var(--active);
+        box-shadow: 0 1px 4px #0002;
+      }
+      #theme-picker input:focus-visible + span {
+        outline: 2px solid var(--accent);
+      }
+      #contents-button {
+        display: none;
+        gap: 0.38rem;
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0.7rem 0;
+        cursor: pointer;
+      }
+      .reading {
+        display: grid;
+        grid-template-columns: minmax(0, 46rem) 12rem;
+        justify-content: space-between;
+        gap: clamp(2rem, 6vw, 6rem);
+        padding-block: clamp(2.1rem, 4vw, 3.35rem) 6rem;
+        align-items: start;
+      }
+      #contents {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 6rem;
+        max-height: calc(100dvh - var(--bar) - 3rem);
+        overflow-y: auto;
+        font-size: 0.91rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      #contents strong {
+        display: block;
+        color: var(--heading);
+        font-size: 0.86rem;
+        margin-bottom: 0.9rem;
+      }
+      #contents a {
+        display: block;
+        border-left: 2px solid var(--rule);
+        color: inherit;
+        padding: 0.48rem 0.28rem 0.48rem 1rem;
+      }
+      #contents .sub {
+        padding-left: 1.95rem;
+        font-size: 0.875rem;
+      }
+      #contents a:hover {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      #contents a[aria-current] {
+        color: var(--accent);
+        border-color: currentColor;
+        font-weight: 600;
+      }
+      #contents a:focus-visible {
+        outline-offset: -2px;
+      }
+      article {
+        min-width: 0;
+        font-size: 1.075rem;
+        line-height: 1.9;
+      }
+      .meta {
+        gap: 0.7rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+      .meta span:first-child {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .meta > * + *::before {
+        content: '·';
+        margin-right: 0.7rem;
+      }
+      h1,
+      h2,
+      h3,
+      strong {
+        font-weight: 600;
+        color: var(--heading);
+      }
+      h1 {
+        margin: 0.6rem 0 0;
+        font-size: clamp(1.7rem, 3.45vw, 2.25rem);
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 0.012em;
+      }
+      h1 span,
+      h2 span {
+        display: inline-block;
+      }
+      h2 {
+        margin: 0 0 1rem;
+        line-height: 1.48;
+        font-size: 1.37rem;
+        text-wrap: balance;
+      }
+      h3 {
+        margin: 2.2rem 0 0.85rem;
+        font-size: 1.2rem;
+        line-height: 1.5;
+      }
+      article header {
+        margin-bottom: 2.35rem;
+      }
+      section + section,
+      .closing {
+        border-top: 1px solid var(--rule);
+        margin-top: 2.5rem;
+        padding-top: 2.25rem;
+      }
+      p {
+        margin: 0 0 0.9em;
+        text-wrap: pretty;
+      }
+      section > :last-child,
+      .closing > :last-child {
+        margin-bottom: 0;
+      }
+      blockquote {
+        margin: 1.25rem 0;
+        padding: 0.95rem 1.3rem;
+        background: var(--subtle);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 0.5rem 0.5rem 0;
+      }
+      blockquote p {
+        margin: 0;
+        font: 600 1.15em/1.7 var(--serif);
+        color: var(--heading);
+        text-wrap: balance;
+      }
+      .phrase {
+        display: inline-block;
+      }
+      blockquote footer {
+        margin-top: 0.3rem;
+        font-size: 0.84rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      blockquote footer a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      blockquote footer a:hover {
+        color: var(--accent);
+      }
+      ul {
+        padding-inline-start: 1.35em;
+        margin: 0.8rem 0 1.1rem;
+      }
+      li {
+        padding-left: 0.18em;
+        margin: 0.18em 0;
+      }
+      li::marker {
+        color: var(--accent);
+      }
+      table {
+        width: 100%;
+        margin: 1rem 0 1.45rem;
+        text-align: left;
+        border: 1px solid var(--rule);
+        border-radius: 0.7rem;
+        border-spacing: 0;
+        overflow: hidden;
+        font-size: 0.96rem;
+        line-height: 1.65;
+      }
+      th,
+      td {
+        padding: 0.59rem 1rem;
+        text-wrap: pretty;
+      }
+      th {
+        font-weight: 600;
+        color: var(--heading);
+      }
+      thead th {
+        color: var(--muted);
+        font-size: 0.91em;
+        background: var(--tint);
+      }
+      tbody :is(th, td) {
+        border-top: 1px solid var(--rule);
+      }
+      .intro th:first-child {
+        width: 23%;
+      }
+      .books th:first-child {
+        width: 17%;
+      }
+      .books th:nth-child(2) {
+        width: 35%;
+      }
+      .examples th:first-child {
+        width: 18%;
+      }
+      .examples th:nth-child(2) {
+        width: 23%;
+      }
+      .examples th:nth-child(3) {
+        width: 25%;
+      }
+      .books tbody tr:last-child > *,
+      .examples tr > :nth-child(3),
+      .emotions tbody tr:last-child > * {
+        background: var(--subtle);
+      }
+      .books tbody tr:last-child th,
+      .examples tr > :nth-child(3),
+      .emotions tr:last-child .name {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .emotions th:first-child {
+        width: 13em;
+      }
+      .level {
+        color: var(--muted);
+        font-weight: 400;
+        margin-right: 0.65em;
+      }
+      @media screen and (max-width: 60rem) {
+        .frame {
+          max-width: 46rem;
+        }
+        .reading {
+          display: block;
+        }
+        #contents {
+          display: none;
+        }
+        html[data-theme] #contents-button {
+          display: flex;
+        }
+        #contents.open {
+          display: block;
+          position: fixed;
+          z-index: 1;
+          inset: var(--bar) 0 auto;
+          padding: 0.6rem max(var(--gutter), (100vw - 46rem) / 2) 1.1rem;
+          border-block: 1px solid var(--rule);
+          background: var(--paper);
+          box-shadow: 0 14px 28px #0001;
+        }
+        #contents strong {
+          display: none;
+        }
+        #contents a {
+          padding-block: 0.64rem;
+        }
+        #contents-button[aria-expanded='true'] {
+          color: var(--accent);
+        }
+      }
+      @media screen and (max-width: 42rem) {
+        :root {
+          --bar: 3.5rem;
+        }
+        .controls {
+          font-size: 0.88rem;
+          gap: min(1.2rem, 3.6vw);
+        }
+        .back,
+        #contents-button {
+          gap: min(0.42rem, 1.25vw);
+        }
+        .controls svg {
+          width: min(1.15rem, 20px);
+        }
+        #theme-picker span {
+          width: clamp(34px, 9.5vw, 42px);
+          height: clamp(32px, 9vw, 40px);
+        }
+        article {
+          font-size: 1.015rem;
+          line-height: 1.86;
+        }
+        h2 {
+          font-size: 1.18rem;
+        }
+        h3 {
+          font-size: 1.08rem;
+        }
+        article header {
+          margin-bottom: 1.85rem;
+        }
+        .meta {
+          font-size: 0.8rem;
+        }
+        section + section,
+        .closing {
+          margin-top: 2rem;
+          padding-top: 1.8rem;
+        }
+        blockquote {
+          padding: 0.8rem 0.98rem;
+        }
+        blockquote p {
+          font-size: 1.1em;
+        }
+        table {
+          font-size: 0.89rem;
+          line-height: 1.58;
+          border-radius: 0.5rem;
+        }
+        th,
+        td {
+          padding: 0.6rem 0.48rem;
+        }
+        .intro th:first-child {
+          width: 5.6em;
+        }
+        .books th:first-child {
+          width: 5em;
+        }
+        .books th:nth-child(2) {
+          width: 31%;
+        }
+        .examples th:first-child {
+          width: 5.7em;
+        }
+        .emotions th:first-child {
+          width: 6.75em;
+        }
+        .level {
+          display: block;
+          font-size: 0.9em;
+        }
+        .name span {
+          display: block;
+        }
+      }
+      @media screen and (max-width: 35rem) {
+        h1 {
+          font-size: min(1.72rem, 8.8vw);
+        }
+        h1 span {
+          display: block;
+        }
+        .examples,
+        .books {
+          table-layout: fixed;
+        }
+        .examples :is(th, td),
+        .books :is(th, td) {
+          padding: 0.58rem 0.32rem;
+        }
+      }
+      @media screen and (max-width: 23rem) {
+        :root {
+          --gutter: 0.88rem;
+        }
+        .books th:first-child {
+          width: 4.75em;
+        }
+        .examples th:first-child {
+          width: 5.25em;
+        }
+        .examples th:nth-child(2) {
+          width: 24%;
+        }
+        .examples :is(th, td),
+        .books :is(th, td) {
+          padding-inline: 0.24rem;
+        }
+      }
+      @media print {
+        @page {
+          margin: 19mm 22mm;
+        }
+        :root,
+        :root[data-theme] {
+          color-scheme: light;
+          --paper: white;
+          --heading: black;
+          --ink: black;
+          --muted: #414855;
+          --rule: #ccd1d7;
+          --accent: #174a7c;
+          --subtle: transparent;
+          --tint: transparent;
+        }
+        .toolbar,
+        #contents {
+          display: none;
+        }
+        .reading {
+          display: block;
+          width: 100%;
+          padding: 0;
+        }
+        article {
+          font-size: 11pt;
+          line-height: 1.65;
+        }
+        h1 {
+          font-size: 20pt;
+        }
+        h2,
+        h3,
+        header,
+        thead {
+          break-after: avoid;
+        }
+        blockquote,
+        tr,
+        .closing {
+          break-inside: avoid;
+        }
+        table {
+          font-size: 10pt;
+        }
+        th,
+        td {
+          padding: 0.35em 0.65em;
+        }
+        p {
+          orphans: 2;
+          widows: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="controls frame">
+        <a class="back" href="{{ '/blog/' | relative_url }}" aria-label="返回 Blog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12H4m7-7-7 7 7 7"/>
+          </svg>
+          Blog
+        </a>
+        <button id="contents-button" type="button" aria-expanded="false" aria-controls="contents">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/>
+          </svg>
+          目录
+        </button>
+        <div id="theme-picker" role="radiogroup" aria-label="页面外观">
+          <label title="浅色">
+            <input type="radio" name="theme" value="light" aria-label="浅色">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </svg>
+            </span>
+          </label>
+          <label title="深色">
+            <input type="radio" name="theme" value="dark" aria-label="深色">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 13.1A9 9 0 0 1 10.9 3 9 9 0 1 0 21 13.1Z"/>
+              </svg>
+            </span>
+          </label>
+          <label title="跟随系统">
+            <input type="radio" name="theme" value="system" aria-label="跟随系统">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>
+              </svg>
+            </span>
+          </label>
+        </div>
+      </div>
+    </header>
+    <main class="reading frame">
+      <nav id="contents" aria-label="文章目录">
+        <strong>目录</strong>
+        {% for entry in page.outline %}
+          <a
+            href="#{{ entry.id }}"
+            {% if entry.sub %}
+              class="sub"
+            {% endif %}
+          >
+            {{- entry.title | escape -}}
+          </a>
+        {% endfor %}
+      </nav>
+      <article aria-labelledby="title">
+        <header>
+          <div class="meta">
+            <span>随笔</span>
+            <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
+            <span>约 {{ page.reading_minutes }} 分钟</span>
+          </div>
+          <h1 id="title">
+            <span>{{ page.title | escape | replace: '，', '，</span><span>' }}</span>
+          </h1>
+        </header>
+        {{ content }}
+      </article>
+    </main>
+    <script>
+      const outline = document.getElementById('contents');
+      const toggle = document.getElementById('contents-button');
+      const links = [...outline.querySelectorAll('a')];
+      const sections = links.map((item) => document.getElementById(item.hash.slice(1)));
+      const toolbar = document.querySelector('.toolbar');
+      function setOpen(open) {
+        outline.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      toggle.addEventListener('click', (event) => {
+        const open = !outline.classList.contains('open');
+        setOpen(open);
+        if (open && event.detail === 0) (current || links[0]).focus();
+      });
+      document.addEventListener('click', (event) => {
+        if (!toggle.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && outline.classList.contains('open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      document.addEventListener('focusin', (event) => {
+        if (!outline.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+      });
+      let current;
+      function highlight() {
+        let next = links[0];
+        const top = Math.max(toolbar.offsetHeight + 1, parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 2);
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top > top) break;
+          next = links[i];
+        }
+        if (next !== current) {
+          current?.removeAttribute('aria-current');
+          next.setAttribute('aria-current', 'location');
+          current = next;
+        }
+      }
+      window.addEventListener('scroll', highlight, { passive: true });
+      window.addEventListener('resize', highlight);
+      highlight();
+    </script>
+  </body>
+</html>

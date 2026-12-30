@@ -14,18 +14,30 @@ let toggleThemeSetting = () => {
 
 // Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
+  try {
+    localStorage.setItem("theme", themeSetting);
+  } catch {
+    // The current document can still switch themes when storage is unavailable.
+  }
+  applyTheme(themeSetting);
+};
 
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
-
-  applyTheme();
+let syncThemePicker = () => {
+  const setting = document.documentElement.dataset.themeSetting;
+  document.querySelectorAll("#theme-picker input").forEach((input) => {
+    input.checked = input.value === setting;
+  });
 };
 
 // Apply the computed dark or light theme to the website.
-let applyTheme = () => {
-  let theme = determineComputedTheme();
+let applyTheme = (setting = determineThemeSetting()) => {
+  const theme = determineComputedTheme(setting);
+  const root = document.documentElement;
+  if (root.dataset.theme && root.dataset.theme !== theme) transTheme();
+  root.dataset.themeSetting = setting;
+  root.dataset.theme = theme;
+  syncThemePicker();
 
-  transTheme();
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -54,8 +66,6 @@ let applyTheme = () => {
   if (typeof vegaEmbed !== "undefined") {
     setVegaLiteTheme(theme);
   }
-
-  document.documentElement.setAttribute("data-theme", theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -89,13 +99,11 @@ let applyTheme = () => {
 };
 
 let setHighlight = (theme) => {
-  if (theme == "dark") {
-    document.getElementById("highlight_theme_light").media = "none";
-    document.getElementById("highlight_theme_dark").media = "";
-  } else {
-    document.getElementById("highlight_theme_dark").media = "none";
-    document.getElementById("highlight_theme_light").media = "";
-  }
+  const light = document.getElementById("highlight_theme_light");
+  const dark = document.getElementById("highlight_theme_dark");
+  if (!light || !dark) return;
+  light.media = theme === "light" ? "" : "none";
+  dark.media = theme === "dark" ? "" : "none";
 };
 
 let setGiscusTheme = (theme) => {
@@ -254,17 +262,17 @@ let transTheme = () => {
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
 // "system". Default is "system".
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "system";
+  try {
+    const setting = localStorage.getItem("theme");
+    return setting === "light" || setting === "dark" ? setting : "system";
+  } catch {
+    return document.documentElement.dataset.themeSetting || "system";
   }
-  return themeSetting;
 };
 
 // Determine the computed theme, which can be "dark" or "light". If the theme setting is
 // "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
+let determineComputedTheme = (themeSetting = determineThemeSetting()) => {
   if (themeSetting == "system") {
     const userPref = window.matchMedia;
     if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
@@ -278,21 +286,25 @@ let determineComputedTheme = () => {
 };
 
 let initTheme = () => {
-  let themeSetting = determineThemeSetting();
+  applyTheme();
 
-  setThemeSetting(themeSetting);
-
-  // Add event listener to the theme toggle button.
   document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
+    document.getElementById("light-toggle")?.addEventListener("click", toggleThemeSetting);
+    document.getElementById("theme-picker")?.addEventListener("change", (event) => setThemeSetting(event.target.value));
+    syncThemePicker();
   });
 
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
+  // A cached page or a second tab may still show an earlier preference.
+  const refreshTheme = () => {
+    const setting = determineThemeSetting();
+    const current = document.documentElement.dataset;
+    if (current.themeSetting !== setting || current.theme !== determineComputedTheme(setting)) applyTheme(setting);
+  };
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refreshTheme);
+  window.addEventListener("storage", (event) => {
+    if (event.key === "theme" || event.key === null) refreshTheme();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) refreshTheme();
   });
 };
